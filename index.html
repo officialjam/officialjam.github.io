@@ -43,7 +43,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;position:relative;background:var(--bg);color:var(--text);font:18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(48px,6.4vw,76px);line-height:1}
 h2{font-size:clamp(30px,3.2vw,38px);line-height:1.12}
@@ -58,7 +58,7 @@ section,header{padding-inline:max(5vw,16px)}
 .wrap{max-width:1040px;margin-inline:auto}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--text-muted);background:transparent;color:var(--text);font:700 16px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s,transform .18s var(--ease)}
 .pill:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
-.pill:active{transform:translateY(1px)}
+.pill:active{transform:scale(.97)}
 .pill.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pill.main:hover{background:var(--text);border-color:var(--text)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -72,7 +72,7 @@ section,header{padding-inline:max(5vw,16px)}
 .hero{min-height:min(100svh,880px);display:grid;align-items:center;padding-block:96px 64px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center;width:100%}
 .hero svg{width:100%;height:auto;overflow:visible}
-.hero h1{margin-bottom:24px}
+.hero h1{margin-bottom:40px}
 .hero p{max-width:30ch;margin-bottom:12px}
 .hero .row{margin-top:24px}
 .circled{position:relative;white-space:nowrap}
@@ -84,6 +84,7 @@ section,header{padding-inline:max(5vw,16px)}
 .feature .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
 .feature svg.art{width:100%;max-width:440px;height:auto;overflow:visible;justify-self:center}
 .feature p{margin-top:16px;max-width:44ch}
+.feature h2+p{margin-top:32px}
 .feature .row{margin-top:24px}
 @media(max-width:760px){.feature .wrap{grid-template-columns:minmax(0,1fr)}.feature svg.art{max-width:340px}}
 
@@ -109,7 +110,7 @@ section,header{padding-inline:max(5vw,16px)}
 
 /* lists, like a ledger: the one place lines do a job */
 .list-sec{padding-block:80px}
-.list-sec h2{text-align:center;margin-bottom:40px}
+.list-sec h2{text-align:center;margin-bottom:48px}
 .ledger{list-style:none;margin:0 auto;padding:0;max-width:900px}
 .ledger li{border-top:1px solid var(--rule)}
 .ledger li:last-child{border-bottom:1px solid var(--rule)}
@@ -117,7 +118,7 @@ section,header{padding-inline:max(5vw,16px)}
 .ledger .name{font:800 22px/1.25 var(--head);letter-spacing:-.01em}
 .ledger .what{font-size:16px;color:var(--text-muted)}
 .ledger .go{color:var(--text-muted);transition:transform .18s var(--ease),color .18s;justify-self:end}
-.ledger a:hover .go{transform:translate(3px,-3px);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.ledger a:hover .go{transform:translate(3px,-3px);color:var(--ink)}}
 .ledger a:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .ledger .when{font-size:16px;color:var(--text-muted);font-variant-numeric:tabular-nums;justify-self:end;white-space:nowrap}
 .ledger .line{grid-template-columns:minmax(0,15em) minmax(0,1fr) auto}
@@ -127,9 +128,9 @@ section,header{padding-inline:max(5vw,16px)}
 /* certificates you can push around */
 .pile-sec{padding-block:80px}
 .pile-sec h2{text-align:center}
-.pile-sec .hint{text-align:center;margin-top:10px}
+.pile-sec .hint{text-align:center;margin-top:28px}
 .pile{position:relative;height:440px;margin-top:32px;touch-action:none}
-.card{position:absolute;width:250px;padding:20px 22px;background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;cursor:grab;user-select:none;transition:transform .2s var(--ease)}
+.card{position:absolute;width:250px;padding:20px 22px;background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;cursor:grab;user-select:none}
 .card.drag{cursor:grabbing;transition:none;z-index:3}
 .card b{display:block;font:800 20px/1.2 var(--head);margin-bottom:6px}
 .card span{font-size:15px;color:var(--text-muted)}
@@ -141,30 +142,31 @@ section,header{padding-inline:max(5vw,16px)}
 .hi p{margin:12px auto 0;max-width:46ch}
 .hi .row{justify-content:center;margin-top:28px}
 footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted)}
-.js .art,.js .hi svg.draw{visibility:hidden}
-.js .art.ready,.js .hi svg.draw.ready{visibility:visible}
-.js .art text,.js .hi svg text{opacity:0;transition:opacity .4s .9s}
-.js .in text,.js .hi.in svg text{opacity:1}
-.bot-eyes{transform-box:fill-box;transform-origin:center}
-.in .bot-eyes{animation:blink 4s 2.4s infinite}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.pill.main .plug-ico{transition:transform .18s var(--ease)}
+.js svg.art{visibility:hidden}
+.js svg.art.ready{visibility:visible}
+#line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#cable{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#plug{opacity:0}
+#plug rect{fill:var(--bg);stroke:var(--ink);stroke-width:2.6}
+#plug path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+header,main,section,footer{position:relative;z-index:1}
+.bot-part,.antenna{transform-box:fill-box}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg id="line" aria-hidden="true" focusable="false"><path id="cable"/><g id="plug"><rect x="0" y="-8" width="20" height="16" rx="3"/><path d="M20 -5h5M20 -1.7h5M20 1.7h5M20 5h5"/></g></svg>
 
 <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 32 32" aria-hidden="true" class="draw"><path d="M16 4v6M16 22v6M4 16h6M22 16h6M7.5 7.5l4 4M20.5 20.5l4 4M7.5 24.5l4-4M20.5 11.5l4-4"/><circle cx="16" cy="16" r="4.5"/></svg>
 </button>
 
 <header class="hero" id="top"><div class="wrap">
-  <svg class="art" viewBox="80 52 470 310" role="img" aria-label="A line drawing of a cloud with a padlock inside. Its network cable loops down and plugs into the words beside it.">
+  <svg class="art" viewBox="70 48 300 210" role="img" aria-label="A line drawing of a cloud with a padlock inside. Its network cable runs down the whole page as you scroll.">
     <g class="draw">
-      <path d="M95.5 237.0C93.7 229.5 85.0 201.3 84.4 191.6C83.9 182.0 89.7 182.1 92.1 178.9C94.5 175.8 96.3 174.4 98.8 172.7C101.2 171.0 104.0 169.9 106.7 168.8C109.4 167.7 111.9 166.2 114.8 166.1C117.6 166.0 121.1 173.2 123.8 168.1C126.5 163.1 128.2 143.2 130.9 135.7C133.7 128.2 137.5 127.0 140.4 123.3C143.2 119.5 145.4 115.9 148.2 113.0C151.0 110.1 154.5 107.7 157.3 106.0C160.1 104.2 162.7 103.6 165.0 102.4C167.3 101.3 168.6 99.6 171.0 99.1C173.4 98.6 176.8 99.6 179.5 99.4C182.1 99.3 184.3 98.4 187.1 98.2C189.9 98.0 193.6 98.1 196.4 98.2C199.2 98.3 201.7 98.3 204.1 98.9C206.5 99.6 208.0 100.8 210.8 102.2C213.5 103.5 217.7 105.2 220.5 107.0C223.3 108.9 224.9 111.1 227.5 113.5C230.0 115.9 233.0 119.7 235.9 121.4C238.8 123.2 242.3 123.9 244.8 123.9C247.4 123.9 248.7 121.7 251.3 121.2C253.8 120.7 257.2 121.3 260.1 121.1C263.0 120.8 265.8 119.8 268.6 119.8C271.5 119.7 274.8 119.9 277.3 120.9C279.9 121.9 281.5 124.3 283.8 125.8C286.1 127.3 288.5 127.9 291.0 130.0C293.5 132.0 295.8 134.5 298.7 138.0C301.7 141.4 305.7 145.2 308.7 150.6C311.8 156.0 314.4 167.0 317.1 170.5C319.7 174.1 322.0 171.2 324.5 171.8C327.1 172.4 329.5 172.6 332.2 174.1C335.0 175.6 338.3 178.0 341.0 181.0C343.6 184.0 347.0 183.1 347.9 192.3C348.9 201.6 354.7 228.4 346.8 236.6C338.9 244.7 324.7 241.1 300.4 241.4C276.1 241.7 232.7 238.5 200.9 238.4C169.1 238.2 128.7 240.9 109.7 240.5C90.6 240.1 89.1 238.5 86.7 235.9C84.2 233.3 93.7 226.8 95.1 224.9"/>
-      <path class="thin" d="M150.7 92.8C150.1 91.7 148.7 88.4 147.4 86.5C146.1 84.5 144.2 82.7 142.9 80.9C141.6 79.1 140.1 76.4 139.5 75.5 M190.2 80.6C190.4 79.5 191.0 76.0 191.2 74.0C191.4 71.9 191.6 70.4 191.6 68.5C191.6 66.5 191.4 63.3 191.3 62.3 M232.7 90.5C233.3 89.5 235.3 86.4 236.4 84.6C237.5 82.9 238.3 81.5 239.5 79.8C240.7 78.1 243.0 75.4 243.7 74.5"/>
-      <path d="M196.1 182.5C196.3 181.5 196.4 177.9 197.1 176.2C197.7 174.6 199.0 174.1 200.0 172.8C201.0 171.4 201.7 169.2 203.2 168.1C204.6 167.1 206.9 167.0 208.8 166.6C210.8 166.2 213.0 165.9 214.6 165.7C216.3 165.6 217.3 165.1 218.8 165.7C220.3 166.2 222.1 168.1 223.7 169.0C225.4 170.0 227.7 170.1 228.7 171.3C229.6 172.5 229.2 174.4 229.5 176.2C229.8 178.0 230.2 178.7 230.5 182.0C230.7 185.3 230.9 193.0 231.0 196.0C231.1 199.0 231.0 199.3 231.0 200.0"/><path d="M197.1 181.7C197.0 183.1 196.4 187.2 196.4 189.9C196.4 192.6 196.8 196.7 196.8 198.1"/><path d="M191.1 198.5C194.9 198.1 206.0 196.4 214.0 196.3C222.1 196.2 234.9 195.2 239.4 197.9C243.9 200.7 241.0 207.9 241.0 212.7C240.9 217.5 243.4 224.2 238.9 226.7C234.4 229.2 222.2 227.8 213.7 227.8C205.3 227.7 192.5 229.1 188.0 226.3C183.6 223.5 186.7 215.8 186.9 211.0C187.2 206.1 188.9 199.5 189.3 197.2"/><path class="thin" d="M217.9 208.6C217.6 209.1 217.1 210.8 216.4 211.5C215.7 212.3 214.6 212.8 213.7 212.9C212.7 213.0 211.4 212.8 210.8 212.1C210.2 211.4 210.1 209.7 210.1 208.7C210.1 207.7 210.3 206.7 211.0 206.0C211.6 205.4 212.9 204.6 213.9 204.7C214.9 204.8 216.4 205.9 217.1 206.6C217.8 207.3 217.8 208.6 218.0 209.0 M214.0 213.0C214.0 214.2 214.0 218.8 214.0 220.0"/>
-      <path d="M248.5 238.6C249.3 242.3 251.0 252.8 253.4 261.2C255.9 269.5 263.7 279.0 263.2 288.8C262.7 298.5 257.1 313.0 250.3 319.6C243.4 326.3 229.5 330.3 222.1 328.7C214.7 327.2 206.2 315.5 206.2 310.3C206.2 305.1 214.2 298.7 222.1 297.7C230.0 296.8 240.5 299.4 253.3 304.7C266.1 310.0 281.6 322.5 299.1 329.5C316.7 336.6 338.6 344.1 358.8 347.0C379.0 349.9 401.7 350.0 420.1 347.0C438.5 344.0 455.1 333.5 469.4 329.0C483.7 324.5 500.0 321.3 506.1 319.7"/><path d="M505.6 308.5C510.1 308.1 527.5 304.8 532.5 306.4C537.5 308.0 535.7 314.2 535.6 318.0C535.4 321.8 537.0 327.3 531.8 329.2C526.5 331.2 509.1 331.5 504.2 329.6C499.4 327.8 502.4 321.9 502.6 318.3C502.9 314.7 505.2 309.6 505.7 307.9"/><path class="thin" d="M536.0 311.0C537.0 311.0 541.0 311.0 542.0 311.0 M536.0 316.0C537.0 316.0 541.0 316.0 542.0 316.0 M536.0 321.0C537.0 321.0 541.0 321.0 542.0 321.0 M536.0 326.0C537.0 326.0 541.0 326.0 542.0 326.0"/>
+      <path class="cloud" d="M95.5 237.0C93.7 229.5 85.0 201.3 84.4 191.6C83.9 182.0 89.7 182.1 92.1 178.9C94.5 175.8 96.3 174.4 98.8 172.7C101.2 171.0 104.0 169.9 106.7 168.8C109.4 167.7 111.9 166.2 114.8 166.1C117.6 166.0 121.1 173.2 123.8 168.1C126.5 163.1 128.2 143.2 130.9 135.7C133.7 128.2 137.5 127.0 140.4 123.3C143.2 119.5 145.4 115.9 148.2 113.0C151.0 110.1 154.5 107.7 157.3 106.0C160.1 104.2 162.7 103.6 165.0 102.4C167.3 101.3 168.6 99.6 171.0 99.1C173.4 98.6 176.8 99.6 179.5 99.4C182.1 99.3 184.3 98.4 187.1 98.2C189.9 98.0 193.6 98.1 196.4 98.2C199.2 98.3 201.7 98.3 204.1 98.9C206.5 99.6 208.0 100.8 210.8 102.2C213.5 103.5 217.7 105.2 220.5 107.0C223.3 108.9 224.9 111.1 227.5 113.5C230.0 115.9 233.0 119.7 235.9 121.4C238.8 123.2 242.3 123.9 244.8 123.9C247.4 123.9 248.7 121.7 251.3 121.2C253.8 120.7 257.2 121.3 260.1 121.1C263.0 120.8 265.8 119.8 268.6 119.8C271.5 119.7 274.8 119.9 277.3 120.9C279.9 121.9 281.5 124.3 283.8 125.8C286.1 127.3 288.5 127.9 291.0 130.0C293.5 132.0 295.8 134.5 298.7 138.0C301.7 141.4 305.7 145.2 308.7 150.6C311.8 156.0 314.4 167.0 317.1 170.5C319.7 174.1 322.0 171.2 324.5 171.8C327.1 172.4 329.5 172.6 332.2 174.1C335.0 175.6 338.3 178.0 341.0 181.0C343.6 184.0 347.0 183.1 347.9 192.3C348.9 201.6 354.7 228.4 346.8 236.6C338.9 244.7 324.7 241.1 300.4 241.4C276.1 241.7 232.7 238.5 200.9 238.4C169.1 238.2 128.7 240.9 109.7 240.5C90.6 240.1 89.1 238.5 86.7 235.9C84.2 233.3 93.7 226.8 95.1 224.9"/>
+      <path class="thin tick" d="M150.7 92.8C150.1 91.7 148.7 88.4 147.4 86.5C146.1 84.5 144.2 82.7 142.9 80.9C141.6 79.1 140.1 76.4 139.5 75.5 M190.2 80.6C190.4 79.5 191.0 76.0 191.2 74.0C191.4 71.9 191.6 70.4 191.6 68.5C191.6 66.5 191.4 63.3 191.3 62.3 M232.7 90.5C233.3 89.5 235.3 86.4 236.4 84.6C237.5 82.9 238.3 81.5 239.5 79.8C240.7 78.1 243.0 75.4 243.7 74.5"/>
+      <g class="lock"><path class="shackle" d="M196.1 182.5C196.3 181.5 196.4 177.9 197.1 176.2C197.7 174.6 199.0 174.1 200.0 172.8C201.0 171.4 201.7 169.2 203.2 168.1C204.6 167.1 206.9 167.0 208.8 166.6C210.8 166.2 213.0 165.9 214.6 165.7C216.3 165.6 217.3 165.1 218.8 165.7C220.3 166.2 222.1 168.1 223.7 169.0C225.4 170.0 227.7 170.1 228.7 171.3C229.6 172.5 229.2 174.4 229.5 176.2C229.8 178.0 230.2 178.7 230.5 182.0C230.7 185.3 230.9 193.0 231.0 196.0C231.1 199.0 231.0 199.3 231.0 200.0"/><path class="shackle" d="M197.1 181.7C197.0 183.1 196.4 187.2 196.4 189.9C196.4 192.6 196.8 196.7 196.8 198.1"/><path d="M191.1 198.5C194.9 198.1 206.0 196.4 214.0 196.3C222.1 196.2 234.9 195.2 239.4 197.9C243.9 200.7 241.0 207.9 241.0 212.7C240.9 217.5 243.4 224.2 238.9 226.7C234.4 229.2 222.2 227.8 213.7 227.8C205.3 227.7 192.5 229.1 188.0 226.3C183.6 223.5 186.7 215.8 186.9 211.0C187.2 206.1 188.9 199.5 189.3 197.2"/><path class="thin" d="M217.9 208.6C217.6 209.1 217.1 210.8 216.4 211.5C215.7 212.3 214.6 212.8 213.7 212.9C212.7 213.0 211.4 212.8 210.8 212.1C210.2 211.4 210.1 209.7 210.1 208.7C210.1 207.7 210.3 206.7 211.0 206.0C211.6 205.4 212.9 204.6 213.9 204.7C214.9 204.8 216.4 205.9 217.1 206.6C217.8 207.3 217.8 208.6 218.0 209.0 M214.0 213.0C214.0 214.2 214.0 218.8 214.0 220.0"/></g>
     </g>
   </svg>
   <div>
@@ -184,7 +186,7 @@ footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted
     <g class="draw">
       <path d="M113.5 149.7C109.2 155.6 93.1 172.2 87.7 185.4C82.2 198.6 80.2 213.7 80.7 228.9C81.2 244.2 83.0 263.9 90.8 276.9C98.6 289.9 113.3 300.3 127.3 307.0C141.3 313.7 158.2 317.1 174.9 317.0C191.6 317.0 213.4 313.0 227.5 306.5C241.6 300.0 252.3 291.2 259.5 278.2C266.7 265.1 270.2 244.1 270.8 228.4C271.5 212.8 269.0 197.3 263.5 184.5C258.1 171.6 242.3 156.9 238.1 151.4"/><path d="M242.9 148.7C242.5 149.2 242.8 150.3 240.9 151.4C239.0 152.4 235.4 153.9 231.7 155.2C228.1 156.4 223.8 157.9 219.0 158.8C214.2 159.7 208.6 159.9 202.8 160.6C196.9 161.2 190.2 162.5 183.9 162.7C177.7 162.9 171.2 162.0 165.0 161.8C158.9 161.6 152.7 161.9 146.9 161.5C141.1 161.2 135.2 160.4 130.3 159.4C125.5 158.4 121.2 157.0 117.8 155.6C114.4 154.2 111.6 152.4 109.8 151.0C108.0 149.6 107.1 148.4 106.9 147.4C106.7 146.3 107.1 145.8 108.8 144.7C110.5 143.5 113.4 141.6 117.1 140.4C120.8 139.2 126.0 138.4 130.9 137.5C135.8 136.7 140.7 135.8 146.4 135.3C152.2 134.8 159.2 134.9 165.4 134.7C171.7 134.5 177.7 134.2 183.9 134.3C190.1 134.3 196.7 134.3 202.7 134.8C208.8 135.3 215.1 136.4 220.1 137.4C225.0 138.5 228.8 139.9 232.3 141.0C235.8 142.0 239.3 142.8 241.1 143.9C242.9 145.1 242.9 147.3 243.2 148.0"/><path d="M101.0 140.4C101.3 139.5 101.6 136.7 102.8 135.2C104.0 133.7 105.8 132.7 108.3 131.3C110.7 130.0 114.0 128.5 117.5 127.0C121.1 125.5 125.5 123.3 129.7 122.3C134.0 121.3 138.1 121.8 143.0 121.1C147.9 120.3 154.0 118.4 159.2 117.8C164.4 117.3 169.0 117.8 174.2 117.9C179.5 117.9 185.3 117.6 190.6 118.0C195.9 118.5 201.1 119.6 206.3 120.5C211.4 121.4 217.4 122.6 221.7 123.6C226.0 124.6 228.8 125.7 232.2 126.7C235.5 127.7 239.4 128.2 242.0 129.7C244.6 131.3 246.8 134.2 247.9 136.0C249.0 137.9 248.3 140.2 248.4 140.9C248.6 141.6 273.2 139.8 248.8 140.0C224.4 140.1 126.4 141.4 102.0 141.7"/><path class="thin" d="M183.7 107.9C183.4 108.8 183.3 111.7 182.3 113.1C181.3 114.5 179.1 115.9 177.5 116.4C175.8 116.9 174.1 116.6 172.4 116.1C170.8 115.6 168.9 114.6 167.8 113.2C166.6 111.9 165.5 109.6 165.5 107.8C165.5 106.1 166.8 104.0 167.8 102.7C168.9 101.4 170.1 100.4 171.8 99.9C173.5 99.5 176.4 99.5 178.1 99.9C179.8 100.3 181.0 101.1 181.9 102.5C182.8 103.9 183.3 107.3 183.5 108.3"/>
       <path class="thin" d="M119.6 157.4C119.0 160.6 116.1 170.3 115.9 176.7C115.7 183.0 116.9 191.6 118.5 195.6C120.1 199.6 123.5 202.2 125.4 200.7C127.4 199.1 129.1 191.6 130.1 186.3C131.1 181.1 130.0 172.7 131.3 169.3C132.7 165.9 137.0 163.6 138.3 165.9C139.6 168.1 138.0 178.9 139.3 182.7C140.6 186.5 144.5 189.8 146.2 188.5C147.9 187.1 148.8 176.9 149.3 174.6"/><path class="thin" d="M123.0 222.9C131.8 222.0 158.7 217.6 175.9 217.6C193.1 217.6 217.5 215.8 226.1 223.0C234.7 230.3 235.8 254.1 227.4 261.1C219.1 268.2 193.5 265.4 176.1 265.4C158.7 265.4 131.9 268.5 123.1 261.2C114.2 253.8 122.9 227.9 122.9 221.3"/><text x="176" y="251" text-anchor="middle" style="font:800 24px var(--head);fill:var(--ink);stroke:none;letter-spacing:.02em">honey</text>
-      <path class="thin" d="M269.5 269.4C274.5 270.1 287.9 273.8 299.5 273.9C311.1 274.0 329.9 269.3 339.2 269.9C348.5 270.4 356.8 274.7 355.4 277.1C354.1 279.5 343.8 282.8 331.1 284.1C318.5 285.4 291.0 286.2 279.4 285.1C267.8 284.0 263.3 280.2 261.5 277.7C259.8 275.1 267.6 271.0 268.8 269.7"/><path d="M285.6 225.6C293.1 224.9 322.5 215.6 330.5 221.6C338.6 227.5 340.8 254.1 334.0 261.4C327.2 268.6 297.8 271.1 289.7 265.0C281.6 259.0 286.2 231.7 285.5 225.0"/><path class="thin" d="M310.3 224.1C310.5 221.0 310.6 210.7 311.6 206.0C312.7 201.2 315.7 197.3 316.5 195.5 M323.2 192.0C322.9 192.6 322.4 194.9 321.5 195.7C320.7 196.6 319.1 197.0 317.9 197.0C316.8 197.0 315.4 196.6 314.6 195.8C313.7 195.0 312.9 193.4 312.9 192.2C312.9 191.0 313.7 189.4 314.6 188.5C315.4 187.7 316.8 187.0 317.9 186.9C319.1 186.9 320.5 187.4 321.3 188.2C322.1 189.1 322.5 191.5 322.7 192.1"/><path class="thin bot-eyes" d="M298.0 236.0C299.3 237.3 304.7 242.7 306.0 244.0 M306.0 236.0C304.7 237.3 299.3 242.7 298.0 244.0 M314.0 234.0C315.3 235.3 320.7 240.7 322.0 242.0 M322.0 234.0C320.7 235.3 315.3 240.7 314.0 242.0"/><path class="thin" d="M299.8 253.7C301.4 253.3 305.8 251.3 309.6 251.3C313.4 251.4 320.2 253.7 322.4 254.2"/>
+      <path class="thin" d="M269.5 269.4C274.5 270.1 287.9 273.8 299.5 273.9C311.1 274.0 329.9 269.3 339.2 269.9C348.5 270.4 356.8 274.7 355.4 277.1C354.1 279.5 343.8 282.8 331.1 284.1C318.5 285.4 291.0 286.2 279.4 285.1C267.8 284.0 263.3 280.2 261.5 277.7C259.8 275.1 267.6 271.0 268.8 269.7"/><g class="bot-part"><path d="M285.6 225.6C293.1 224.9 322.5 215.6 330.5 221.6C338.6 227.5 340.8 254.1 334.0 261.4C327.2 268.6 297.8 271.1 289.7 265.0C281.6 259.0 286.2 231.7 285.5 225.0"/><path class="thin antenna" d="M310.3 224.1C310.5 221.0 310.6 210.7 311.6 206.0C312.7 201.2 315.7 197.3 316.5 195.5 M323.2 192.0C322.9 192.6 322.4 194.9 321.5 195.7C320.7 196.6 319.1 197.0 317.9 197.0C316.8 197.0 315.4 196.6 314.6 195.8C313.7 195.0 312.9 193.4 312.9 192.2C312.9 191.0 313.7 189.4 314.6 188.5C315.4 187.7 316.8 187.0 317.9 186.9C319.1 186.9 320.5 187.4 321.3 188.2C322.1 189.1 322.5 191.5 322.7 192.1"/><path class="thin bot-eyes" d="M298.0 236.0C299.3 237.3 304.7 242.7 306.0 244.0 M306.0 236.0C304.7 237.3 299.3 242.7 298.0 244.0 M314.0 234.0C315.3 235.3 320.7 240.7 322.0 242.0 M322.0 234.0C320.7 235.3 315.3 240.7 314.0 242.0"/><path class="thin" d="M299.8 253.7C301.4 253.3 305.8 251.3 309.6 251.3C313.4 251.4 320.2 253.7 322.4 254.2"/></g>
     </g>
   </svg>
   <div>
@@ -230,11 +232,11 @@ footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted
   <h2 id="pile-h">Paper I’ve collected</h2>
   <p class="hint muted">Drag them around.</p>
   <div class="pile" id="pile">
-    <div class="card" style="left:2%;top:30px;transform:rotate(-4deg)"><b>B.Sc. Cybersecurity</b><span>Second Class Upper, Caleb University, 2023</span></div>
-    <div class="card" style="left:27%;top:120px;transform:rotate(3deg)"><b>AWS Cloud Practitioner</b><span>Amazon Web Services</span></div>
-    <div class="card" style="left:52%;top:20px;transform:rotate(-2deg)"><b>Azure Fundamentals</b><span>Microsoft, AZ-900</span></div>
-    <div class="card" style="left:73%;top:150px;transform:rotate(5deg)"><b>Certified AppSec Practitioner</b><span>The SecOps Group</span></div>
-    <div class="card" style="left:40%;top:250px;transform:rotate(-5deg)"><b>Certified Cyber Security Analyst</b><span>CyberWarFare Labs</span></div>
+    <div class="card" style="left:2%;top:30px" data-r="-4"><b>B.Sc. Cybersecurity</b><span>Second Class Upper, Caleb University, 2023</span></div>
+    <div class="card" style="left:27%;top:120px" data-r="3"><b>AWS Cloud Practitioner</b><span>Amazon Web Services</span></div>
+    <div class="card" style="left:52%;top:20px" data-r="-2"><b>Azure Fundamentals</b><span>Microsoft, AZ-900</span></div>
+    <div class="card" style="left:73%;top:150px" data-r="5"><b>Certified AppSec Practitioner</b><span>The SecOps Group</span></div>
+    <div class="card" style="left:40%;top:250px" data-r="-5"><b>Certified Cyber Security Analyst</b><span>CyberWarFare Labs</span></div>
   </div>
 </div></section>
 
@@ -250,7 +252,7 @@ footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted
 </main>
 
 <section class="hi" id="hi" aria-labelledby="hi-h"><div class="wrap">
-  <svg viewBox="0 0 120 120" aria-hidden="true" class="draw"><path d="M60 10C88 8 110 30 110 60 110 90 88 110 60 110 30 110 10 90 10 60 10 34 30 14 54 11"/><text x="60" y="72" text-anchor="middle" style="font:800 34px var(--head);fill:var(--ink);stroke:none">GA</text></svg>
+  <svg viewBox="0 0 120 120" aria-hidden="true" class="draw"><text x="60" y="72" text-anchor="middle" style="font:800 34px var(--head);fill:var(--ink);stroke:none">GA</text></svg>
   <h2 id="hi-h">Say hi</h2>
   <p class="muted">I reply to every email. I’m on West Africa Time (UTC+1) and happy to work across time zones.</p>
   <div class="row">
@@ -261,6 +263,9 @@ footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted
 </div></section>
 <footer>Gbolahan Awobajo, Lagos. Drawn by hand, more or less.</footer>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/DrawSVGPlugin.min.js"></script>
 <script>
 {
 // theme toggle: remembered for this visitor only
@@ -315,47 +320,188 @@ const travel=(to,id)=>new Promise(res=>{const from=f,dur=(to-from)*420;let t0=nu
 const stop=()=>{runId++;running=false;run.textContent='Watch it block an attack'};
 const simulate=async()=>{const id=++runId;running=true;run.textContent='Stop';blocked=false;setScore(0);
   for(let p=1;p<=THRESH;p++){ip.textContent='Try '+p;f=0;select(0);if(!await wait(350,id)||!await travel(DB,id))return;setScore(p);if(!await wait(450,id))return}
-  ip.textContent='';if(!await travel(n-1,id))return;blocked=true;select(n-1);running=false;run.textContent='Watch it again'};
+  ip.textContent='';if(!await travel(n-1,id))return;blocked=true;select(n-1);running=false;window.botShake&&window.botShake();run.textContent='Watch it again'};
 run.addEventListener('click',()=>{if(running)return stop();document.querySelector('.demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});simulate()});
 new ResizeObserver(draw).observe(s);
 
-// line drawings draw themselves in when they come into view.
-// Real path lengths are measured, so it works in Safari as well as Chrome.
-const arts=[...document.querySelectorAll('svg.art, .hi svg.draw')];
-if(document.documentElement.classList.contains('js')){
-  arts.forEach(svg=>{
-    svg.querySelectorAll('path').forEach((p,i)=>{
-      const L=Math.ceil(p.getTotalLength())+2;
-      p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;
-      p.dataset.d=(i===0?1100:600);p.dataset.w=i*120;
-    });
-    svg.classList.add('ready');
-  });
-  const show=svg=>{
-    (svg.closest('.hi')||svg).classList.add('in');
-    svg.querySelectorAll('path').forEach(p=>{
-      p.style.transition='stroke-dashoffset '+p.dataset.d+'ms cubic-bezier(.4,.1,.2,1) '+p.dataset.w+'ms';
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.strokeDashoffset='0'}));
-    });
-  };
-  if('IntersectionObserver' in window){
-    const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);seen.unobserve(e.target)}}),{threshold:0.2});
-    arts.forEach(s=>seen.observe(s));
-  } else arts.forEach(show);
+// ---------- animation, built on GSAP (ScrollTrigger + DrawSVG) ----------
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroArt = document.querySelector('.hero svg.art'), potArt = document.querySelector('.feature svg.art');
+const shackle = heroArt.querySelectorAll('.shackle');
+const circled = document.querySelector('.circled path');
+
+// 1. The cable: one hand-drawn line from the cloud, all the way down the page, into "Email me".
+const lineSvg = document.getElementById('line'), cable = document.getElementById('cable'), plug = document.getElementById('plug');
+const st = { len: 0 };
+let total = 0, introLen = 0, S = [], MY = [], introDone = RM, built = false;
+
+function seeded(seed){ return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function box(el){ const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, r: r.right + scrollX, b: r.bottom + scrollY, cx: r.left + scrollX + r.width / 2, cy: r.top + scrollY + r.height / 2 }; }
+function lastLine(el){ const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter(r => r.width > 2); const l = rs[rs.length - 1]; return { x: l.left + scrollX, r: l.right + scrollX, b: l.bottom + scrollY, y: l.top + scrollY, cx: (l.left + l.right) / 2 + scrollX }; }
+function toDoc(svg, x, y){ const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(svg.getScreenCTM()); return { x: q.x + scrollX, y: q.y + scrollY }; }
+function smooth(pts){
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
 }
 
-// draggable certificates (desktop only; on phones they're a simple list)
-const pile=document.getElementById('pile');
-pile.querySelectorAll('.card').forEach(c=>{
-  c.addEventListener('pointerdown',e=>{
-    if(matchMedia('(max-width:760px)').matches)return;
-    const pr=pile.getBoundingClientRect(),sx=e.clientX-c.offsetLeft,sy=e.clientY-c.offsetTop;
-    c.setPointerCapture(e.pointerId);c.classList.add('drag');pile.append(c);
-    const mv=ev=>{c.style.left=Math.max(-20,Math.min(ev.clientX-sx,pr.width-c.offsetWidth+20))+'px';c.style.top=Math.max(-20,Math.min(ev.clientY-sy,pr.height-c.offsetHeight+20))+'px'};
-    const up=()=>{c.classList.remove('drag');c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
-    c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);
+function route(){
+  const rnd = seeded(42), P = [], j = a => (rnd() - .5) * 2 * a;
+  const add = (x, y, a = 1.5) => P.push([x + j(a), y + j(a)]);
+  const loop = (cx, cy, rx, ry, from, turn, steps = 12) => { for (let k = 0; k <= steps; k++){ const t = (from + turn * k / steps) * Math.PI / 180; add(cx + rx * Math.cos(t), cy + ry * Math.sin(t), 1.2); } };
+  const under = (el, ltr = true) => { const l = lastLine(el); l.b = Math.min(l.b, box(el).b) + 2; const pts = [[l.x - 14, l.b + 9], [l.x + (l.r - l.x) * .33, l.b + 12], [l.x + (l.r - l.x) * .66, l.b + 8], [l.r + 14, l.b + 10]]; (ltr ? pts : pts.reverse()).forEach(p => add(p[0], p[1], 1)); return l; };
+  const W = document.documentElement.clientWidth, mobile = W < 820;
+  const wrap = box(document.querySelector('.hero .wrap'));
+  const L = mobile ? 10 : Math.max(14, wrap.x - 36), R = mobile ? W - 10 : Math.min(W - 14, wrap.r + 36);
+  const q = s => document.querySelector(s);
+
+  // start at the bottom of the cloud, coil once, then underline the name
+  const cb = heroArt.querySelector('.cloud').getBBox(), s0 = toDoc(heroArt, cb.x + cb.width * .62, cb.y + cb.height - 2);
+  add(s0.x, s0.y, 0); add(s0.x + 3, s0.y + 26);
+  if (mobile){ const h1 = lastLine(q('.hero h1')); loop(s0.x - 22, s0.y + 58, 20, 18, -20, 330, 10); add(L + 6, h1.y - 30); add(L, h1.b - 10); under(q('.hero h1')); }
+  else { const h1 = lastLine(q('.hero h1')); loop(s0.x - 16, s0.y + 62, 22, 20, -30, 320, 10); add(s0.x + 40, s0.y + 96); add(h1.x - 70, h1.b + 26); under(q('.hero h1')); }
+  const introCount = P.length;
+
+  // down to the honeypot heading, then past the demo
+  const hp = q('#hp-h'), demo = box(q('.demo'));
+  if (mobile){
+    const l = lastLine(q('.hero h1')); add(R, l.b + 60); add(R, lastLine(hp).y - 30); under(hp, false); add(L, lastLine(hp).b + 40); add(L, demo.y - 20); add(L - 2, demo.b + 20);
+  } else {
+    const h = lastLine(q('.hero h1')), hb = box(q('.hero')), hl = lastLine(hp);
+    add(h.r + 60, h.b + 34); add(R, h.b + 120); add(R, hb.b - 40); add(R - 10, hl.y - 40);
+    under(hp, false);
+    const gap = box(hp).x - 30; add(gap, hl.b + 40); add(gap, demo.y - 26); add(L + 40, demo.y - 34); add(L, demo.y + 30); add(L, demo.b + 10);
+    loop(L + 34, demo.b + 52, 26, 22, 180, -330, 11);
+  }
+
+  // underline each list heading, swinging between the margins
+  const made = q('#made-h'), work = q('#work-h'), pileH = q('#pile-h'), write = q('#write-h');
+  const ledgers = [...document.querySelectorAll('.ledger')].map(box);
+  { const l = lastLine(made); add(l.x - 50, l.y - 10); under(made); add(R, l.b + 30); add(R, ledgers[0].b + 20); }
+  { const l = lastLine(work); add(l.r + 50, l.y - 10); under(work, false); add(L, l.b + 30); add(L, ledgers[1].b + 30); }
+  const pile = box(q('#pile'));
+  { const l = lastLine(pileH); add(l.x - 50, l.y - 6); under(pileH);
+    if (mobile){ add(R, l.b + 40); add(R, pile.b + 20); }
+    else { loop(pile.cx, pile.cy + 10, pile.w / 2 + 24, pile.h / 2 + 26, -60, 320, 26); }
+  }
+  { const l = lastLine(write); add(mobile ? L : l.x - 60, l.y - 8); under(write); add(R, l.b + 30); add(R, ledgers[2].b + 20); }
+
+  // circle the GA badge, then plug into "Email me"
+  const ga = box(q('#hi svg')), email = box(q('#hi .pill.main'));
+  add(ga.cx + 90, ga.y - 30); loop(ga.cx, ga.cy, ga.w / 2 + 6, ga.h / 2 + 4, -50, 400, 22);
+  add(ga.cx + (mobile ? -20 : -110), email.cy - 30); add(email.x - 40, email.cy + 4, 0.5); add(email.x - 2, email.cy, 0);
+  return { d: smooth(P), introCount, P };
+}
+
+function build(){
+  const keep = total ? st.len / total : 0;
+  lineSvg.style.height = '0px';
+  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
+  lineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`); lineSvg.style.width = W + 'px'; lineSvg.style.height = H + 'px';
+  const r = route();
+  cable.setAttribute('d', r.d);
+  total = cable.getTotalLength();
+  // length at the end of the intro (the underline under the name)
+  const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); tmp.setAttribute('d', smooth(r.P.slice(0, r.introCount))); lineSvg.appendChild(tmp); introLen = tmp.getTotalLength(); tmp.remove();
+  S = []; MY = []; let my = 0;
+  for (let s = 0; s <= total; s += 6){ const p = cable.getPointAtLength(s); my = Math.max(my, p.y); S.push(s); MY.push(my); }
+  built = true;
+  st.len = RM ? total : (keep ? keep * total : st.len);
+  render();
+}
+
+function target(){
+  const vh = innerHeight, max = document.documentElement.scrollHeight - vh, y = scrollY;
+  if (y >= max - 2) return total;
+  const near = Math.min(1, Math.max(0, (y - (max - vh * .8)) / (vh * .8))), a = .72 + .28 * near * near * (3 - 2 * near);
+  const limit = y + vh * a; let lo = 0, hi = MY.length - 1;
+  while (lo < hi){ const m = (lo + hi + 1) >> 1; MY[m] <= limit ? lo = m : hi = m - 1; }
+  return Math.max(S[lo], introDone ? introLen : 0);
+}
+
+function render(){
+  const len = Math.min(st.len, total);
+  gsap.set(cable, { drawSVG: `0 ${len}` });
+  const a = cable.getPointAtLength(len), b = cable.getPointAtLength(Math.max(0, len - 8));
+  const ang = Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI;
+  plug.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  plug.style.opacity = len > 18 ? 1 : 0;
+}
+
+function chase(){
+  if (!built || !introDone) return;
+  gsap.to(st, { len: target(), duration: .9, ease: 'power3.out', overwrite: true, onUpdate: render });
+}
+
+// 2. Opening: cloud and padlock draw, the cable runs out and underlines the name, the lock clicks shut.
+function opening(){
+  const parts = heroArt.querySelectorAll('path');
+  if (RM){ gsap.set(parts, { drawSVG: '100%' }); heroArt.classList.add('ready'); circled && gsap.set(circled, { drawSVG: '100%' }); return; }
+  gsap.set(parts, { drawSVG: '0%' }); gsap.set(shackle, { y: -7 }); circled && gsap.set(circled, { drawSVG: '0%' });
+  heroArt.classList.add('ready');
+  const tl = gsap.timeline({ delay: .2 });
+  tl.to(heroArt.querySelector('.cloud'), { drawSVG: '100%', duration: 1, ease: 'power2.inOut' })
+    .to(heroArt.querySelectorAll('.lock path'), { drawSVG: '100%', duration: .45, ease: 'power2.out', stagger: .08 }, '-=.25')
+    .to(heroArt.querySelectorAll('.tick'), { drawSVG: '100%', duration: .25, ease: 'power2.out', stagger: .06 }, '-=.1')
+    .to(st, { len: () => introLen, duration: 1.3, ease: 'power2.inOut', onUpdate: render }, '-=.1')
+    .to(shackle, { y: 0, duration: .18, ease: 'power2.in' })
+    .to(circled, { drawSVG: '100%', duration: .5, ease: 'power2.out' }, '-=.05')
+    .add(() => { introDone = true; chase(); });
+}
+
+// 3. The honey pot draws itself when you reach it, then the robot blinks now and then.
+function potDraw(){
+  const parts = potArt.querySelectorAll('path'), word = potArt.querySelector('text'), eyes = potArt.querySelector('.bot-eyes');
+  if (RM){ potArt.classList.add('ready'); return; }
+  gsap.set(parts, { drawSVG: '0%' }); gsap.set(word, { opacity: 0 }); potArt.classList.add('ready');
+  ScrollTrigger.create({ trigger: potArt, start: 'top 75%', once: true, onEnter: () => {
+    gsap.timeline()
+      .to(parts, { drawSVG: '100%', duration: .7, ease: 'power2.inOut', stagger: .1 })
+      .to(word, { opacity: 1, duration: .3, ease: 'power2.out' }, '-=.2')
+      .add(() => gsap.to(eyes, { scaleY: .1, transformOrigin: '50% 50%', duration: .08, yoyo: true, repeat: 1, repeatDelay: .05, ease: 'power1.inOut' }).repeat(-1).repeatDelay(3.5));
+  }});
+  // hover the drawing: the robot's antenna wobbles
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches){
+    const ant = potArt.querySelector('.antenna');
+    potArt.addEventListener('pointerenter', () => gsap.fromTo(ant, { rotation: -8 }, { rotation: 0, svgOrigin: '312 224', duration: .5, ease: 'elastic.out(1, .4)' }));
+  }
+}
+window.botShake = () => { if (!RM) gsap.fromTo(potArt.querySelectorAll('.bot-part'), { x: -3 }, { x: 0, duration: .45, ease: 'elastic.out(1.2, .25)' }); };
+
+// 4. The theme switch turns a little each time.
+tb.addEventListener('click', () => { if (!RM) gsap.to(tb.querySelector('svg'), { rotation: '+=90', duration: .35, ease: 'power2.out' }); });
+
+// 5. Certificates you can push around.
+const pile = document.getElementById('pile'), cards = [...pile.querySelectorAll('.card')];
+cards.forEach(c => gsap.set(c, { rotation: +c.dataset.r }));
+cards.forEach(c => {
+  c.addEventListener('pointerdown', e => {
+    if (matchMedia('(max-width:760px)').matches) return;
+    const pr = pile.getBoundingClientRect(), sx = e.clientX - c.offsetLeft, sy = e.clientY - c.offsetTop;
+    c.setPointerCapture(e.pointerId); c.classList.add('drag'); pile.append(c);
+    if (!RM) gsap.to(c, { scale: 1.04, rotation: 0, duration: .15, ease: 'power2.out' });
+    const mv = ev => { c.style.left = Math.max(-20, Math.min(ev.clientX - sx, pr.width - c.offsetWidth + 20)) + 'px'; c.style.top = Math.max(-20, Math.min(ev.clientY - sy, pr.height - c.offsetHeight + 20)) + 'px'; };
+    const up = () => { c.classList.remove('drag'); c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up);
+      gsap.to(c, { scale: 1, rotation: gsap.utils.random(-5, 5), duration: RM ? 0 : .25, ease: 'power2.out' }); };
+    c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up);
   });
 });
+
+// start everything once fonts are in (positions depend on them)
+const start = () => {
+  build(); opening(); potDraw();
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: chase });
+  let t = 0, lastW = innerWidth, lastH = document.documentElement.scrollHeight;
+  const again = () => { clearTimeout(t); t = setTimeout(() => { const w = innerWidth; lineSvg.style.height = '0px'; const h = document.documentElement.scrollHeight; if (w !== lastW || Math.abs(h - lastH) > 4){ lastW = w; lastH = h; build(); chase(); } else lineSvg.style.height = h + 'px'; }, 150); };
+  addEventListener('resize', again);
+  new ResizeObserver(again).observe(document.querySelector('main'));
+};
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+
 }
 </script>
 </body>
