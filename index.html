@@ -29,18 +29,14 @@
 :root{
   color-scheme:light dark;
   /* contrast on --bg: text 11.6 light / 14.7 dark; muted 6.9 / 8.2; ink (drawings, the one accent) 5.6 / 8.1 */
-  --bg:light-dark(#eef4f8,#141b24);
-  --surface:light-dark(#ffffff,#1c2531);
-  --text:light-dark(#0d2a7a,#e4eef6);
-  --text-muted:light-dark(#3f5573,#a3b4c4);
-  --ink:light-dark(#2d56d6,#8fb0ff);
-  --rule:light-dark(#9fb2c8,#3a4a5c);
+  --bg:#eef4f8;--surface:#ffffff;--text:#0d2a7a;--text-muted:#3f5573;--ink:#2d56d6;--rule:#9fb2c8;
   --head:Gabarito,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
   --sans:"Atkinson Hyperlegible Next",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141b24;--surface:#1c2531;--text:#e4eef6;--text-muted:#a3b4c4;--ink:#8fb0ff;--rule:#3a4a5c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141b24;--surface:#1c2531;--text:#e4eef6;--text-muted:#a3b4c4;--ink:#8fb0ff;--rule:#3a4a5c}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;position:relative;background:var(--bg);color:var(--text);font:18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -144,7 +140,7 @@ section,header{padding-inline:max(5vw,16px)}
 footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted)}
 .js svg.art{visibility:hidden}
 .js svg.art.ready{visibility:visible}
-#line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#line{position:fixed;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}
 #cable{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #plug{opacity:0}
 #plug rect{fill:var(--bg);stroke:var(--ink);stroke-width:2.6}
@@ -155,7 +151,7 @@ header,main,section,footer{position:relative;z-index:1}
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('js')},4000)}</script>
 </head>
 <body>
-<svg id="line" aria-hidden="true" focusable="false"><path id="cable"/><g id="plug"><rect x="0" y="-8" width="20" height="16" rx="3"/><path d="M20 -5h5M20 -1.7h5M20 1.7h5M20 5h5"/></g></svg>
+<svg id="line" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMin meet"><path id="cable"/><g id="plug"><rect x="0" y="-8" width="20" height="16" rx="3"/><path d="M20 -5h5M20 -1.7h5M20 1.7h5M20 5h5"/></g></svg>
 
 <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 32 32" aria-hidden="true" class="draw"><path d="M16 4v6M16 22v6M4 16h6M22 16h6M7.5 7.5l4 4M20.5 20.5l4 4M7.5 24.5l4-4M20.5 11.5l4-4"/><circle cx="16" cy="16" r="4.5"/></svg>
@@ -395,9 +391,7 @@ function route(){
 
 function build(){
   const keep = total ? st.len / total : 0;
-  lineSvg.style.height = '0px';
-  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
-  lineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`); lineSvg.style.width = W + 'px'; lineSvg.style.height = H + 'px';
+  frame();
   const r = route();
   cable.setAttribute('d', r.d);
   total = cable.getTotalLength();
@@ -409,6 +403,16 @@ function build(){
   st.len = RM ? total : (keep ? keep * total : st.len);
   render();
 }
+
+// keep the visible window of the cable in step with the scroll position
+let fw = 0, fh = 0, fy = -1;
+function frame(){
+  const w = document.documentElement.clientWidth, h = innerHeight, y = scrollY;
+  if (w !== fw || h !== fh){ fw = w; fh = h; lineSvg.setAttribute('width', w); lineSvg.setAttribute('height', h); fy = -1; }
+  if (y !== fy){ fy = y; lineSvg.setAttribute('viewBox', `0 ${y} ${w} ${h}`); }
+}
+addEventListener('scroll', frame, { passive: true });
+gsap.ticker.add(frame);
 
 function target(){
   const vh = innerHeight, max = document.documentElement.scrollHeight - vh, y = scrollY;
@@ -492,11 +496,12 @@ const start = () => {
   build(); opening(); potDraw();
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: chase });
   let t = 0, lastW = innerWidth, lastH = document.documentElement.scrollHeight;
-  const again = () => { clearTimeout(t); t = setTimeout(() => { const w = innerWidth; lineSvg.style.height = '0px'; const h = document.documentElement.scrollHeight; if (w !== lastW || Math.abs(h - lastH) > 4){ lastW = w; lastH = h; build(); chase(); } else lineSvg.style.height = h + 'px'; }, 150); };
+  const again = () => { clearTimeout(t); t = setTimeout(() => { const w = innerWidth, h = document.documentElement.scrollHeight; if (w !== lastW || Math.abs(h - lastH) > 4){ lastW = w; lastH = h; build(); chase(); } }, 150); };
   addEventListener('resize', again);
   new ResizeObserver(again).observe(document.querySelector('main'));
 };
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+const safeStart = () => { try { start(); } catch (e) { console.error(e); document.documentElement.classList.remove('js'); lineSvg.style.display = 'none'; } };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(safeStart, safeStart);
 
 }
 </script>

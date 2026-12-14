@@ -9,7 +9,8 @@
 @font-face{font-family:Gabarito;src:url(/fonts/gabarito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#141b24);--text:light-dark(#0d2a7a,#e4eef6);--muted:light-dark(#3f5573,#a3b4c4);--ink:light-dark(#2d56d6,#8fb0ff)}
+:root{color-scheme:light dark;--bg:#eef4f8;--text:#0d2a7a;--muted:#3f5573;--ink:#2d56d6}
+@media (prefers-color-scheme:dark){:root{--bg:#141b24;--text:#e4eef6;--muted:#a3b4c4;--ink:#8fb0ff}}
 body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;background:var(--bg);color:var(--text);font:18px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;padding:24px}
 svg{width:200px;height:auto;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 h1{font:800 clamp(40px,6vw,64px)/1 Gabarito,ui-rounded,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0}
