@@ -59,9 +59,10 @@ section,header{padding-inline:max(5vw,16px)}
 .pill.main:hover{background:var(--text);border-color:var(--text)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .muted{color:var(--text-muted)}
-.theme{position:fixed;top:12px;right:12px;z-index:5;width:48px;height:48px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.theme:hover{background:var(--surface)}
-.theme svg{width:28px;height:28px}
+.theme{position:fixed;top:0;right:max(12px,2vw);z-index:5;width:48px;height:112px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;display:block}
+.theme svg{width:40px;height:112px;margin:0 auto;display:block;overflow:visible}
+.theme .plugbody{fill:var(--bg)}
+.theme:focus-visible{outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* hero */
@@ -138,6 +139,21 @@ section,header{padding-inline:max(5vw,16px)}
 .hi p{margin:12px auto 0;max-width:46ch}
 .hi .row{justify-content:center;margin-top:28px}
 footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted)}
+.termlink{font:inherit;color:var(--text);background:none;border:0;padding:12px 4px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}
+.termlink kbd{font:700 14px ui-monospace,Menlo,monospace;border:1.5px solid var(--rule);border-radius:6px;padding:0 6px}
+.touch-hint{display:none}
+@media (hover:none){.kbd-hint{display:none}.touch-hint{display:inline}}
+.term{width:min(640px,92vw);border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--text);padding:16px 18px;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.term[open]{animation:term-in .2s cubic-bezier(.23,1,.32,1)}
+@keyframes term-in{from{opacity:0;transform:scale(.97)}}
+.term::backdrop{background:rgba(10,14,20,.55)}
+.term-out{white-space:pre-wrap;overflow:auto;max-height:55vh}
+.term-out .echo{color:var(--text-muted)}
+.term-out a{color:var(--ink)}
+.term-line{display:flex;gap:10px;align-items:center;margin-top:8px;border-top:1px solid var(--rule);padding-top:8px}
+.prompt{color:var(--ink);white-space:nowrap}
+#termIn{flex:1;min-height:40px;background:transparent;border:0;color:var(--text);font:inherit;outline:none;caret-color:var(--ink)}
+.term-line:focus-within .prompt{text-decoration:underline;text-underline-offset:.3em}
 .js svg.art{visibility:hidden}
 .js svg.art.ready{visibility:visible}
 #line{position:fixed;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -147,14 +163,16 @@ footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted
 #plug path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 header,main,section,footer{position:relative;z-index:1}
 .bot-part,.antenna{transform-box:fill-box}
+.mini-bot .eye-x{opacity:0}
+.mini-bot path:first-child{fill:var(--bg)}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('js')},4000)}</script>
 </head>
 <body>
 <svg id="line" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMin meet"><path id="cable"/><g id="plug"><rect x="0" y="-8" width="20" height="16" rx="3"/><path d="M20 -5h5M20 -1.7h5M20 1.7h5M20 5h5"/></g></svg>
 
-<button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
-  <svg viewBox="0 0 32 32" aria-hidden="true" class="draw"><path d="M16 4v6M16 22v6M4 16h6M22 16h6M7.5 7.5l4 4M20.5 20.5l4 4M7.5 24.5l4-4M20.5 11.5l4-4"/><circle cx="16" cy="16" r="4.5"/></svg>
+<button class="theme" id="theme" type="button" aria-label="Pull the plug to switch between light and dark">
+  <svg viewBox="0 0 40 112" aria-hidden="true" class="draw"><path class="wire" d="M20 0C16 20 24 40 20 60C17 72 21 78 20 84"/><g class="plughead"><path class="plugbody" d="M14 84H26Q29 84 29 87V97Q29 100 26 100H14Q11 100 11 97V87Q11 84 14 84Z"/><path class="thin" d="M15 100v5M18.5 100v5M21.5 100v5M25 100v5"/></g></svg>
 </button>
 
 <header class="hero" id="top"><div class="wrap">
@@ -173,11 +191,12 @@ header,main,section,footer{position:relative;z-index:1}
 
 <main>
 <section class="feature" id="honeypot" aria-labelledby="hp-h"><div class="wrap">
-  <svg class="art" viewBox="60 80 320 260" role="img" aria-label="A line drawing of a honey pot with a small robot stuck in the honey beside it, its eyes crossed out.">
+  <svg class="art" viewBox="60 80 400 260" role="img" aria-label="A line drawing of a honey pot with a robot stuck in the honey beside it, and three small bots that get caught when you run the attack.">
     <g class="draw">
       <path d="M113.5 149.7C109.2 155.6 93.1 172.2 87.7 185.4C82.2 198.6 80.2 213.7 80.7 228.9C81.2 244.2 83.0 263.9 90.8 276.9C98.6 289.9 113.3 300.3 127.3 307.0C141.3 313.7 158.2 317.1 174.9 317.0C191.6 317.0 213.4 313.0 227.5 306.5C241.6 300.0 252.3 291.2 259.5 278.2C266.7 265.1 270.2 244.1 270.8 228.4C271.5 212.8 269.0 197.3 263.5 184.5C258.1 171.6 242.3 156.9 238.1 151.4"/><path d="M242.9 148.7C242.5 149.2 242.8 150.3 240.9 151.4C239.0 152.4 235.4 153.9 231.7 155.2C228.1 156.4 223.8 157.9 219.0 158.8C214.2 159.7 208.6 159.9 202.8 160.6C196.9 161.2 190.2 162.5 183.9 162.7C177.7 162.9 171.2 162.0 165.0 161.8C158.9 161.6 152.7 161.9 146.9 161.5C141.1 161.2 135.2 160.4 130.3 159.4C125.5 158.4 121.2 157.0 117.8 155.6C114.4 154.2 111.6 152.4 109.8 151.0C108.0 149.6 107.1 148.4 106.9 147.4C106.7 146.3 107.1 145.8 108.8 144.7C110.5 143.5 113.4 141.6 117.1 140.4C120.8 139.2 126.0 138.4 130.9 137.5C135.8 136.7 140.7 135.8 146.4 135.3C152.2 134.8 159.2 134.9 165.4 134.7C171.7 134.5 177.7 134.2 183.9 134.3C190.1 134.3 196.7 134.3 202.7 134.8C208.8 135.3 215.1 136.4 220.1 137.4C225.0 138.5 228.8 139.9 232.3 141.0C235.8 142.0 239.3 142.8 241.1 143.9C242.9 145.1 242.9 147.3 243.2 148.0"/><path d="M101.0 140.4C101.3 139.5 101.6 136.7 102.8 135.2C104.0 133.7 105.8 132.7 108.3 131.3C110.7 130.0 114.0 128.5 117.5 127.0C121.1 125.5 125.5 123.3 129.7 122.3C134.0 121.3 138.1 121.8 143.0 121.1C147.9 120.3 154.0 118.4 159.2 117.8C164.4 117.3 169.0 117.8 174.2 117.9C179.5 117.9 185.3 117.6 190.6 118.0C195.9 118.5 201.1 119.6 206.3 120.5C211.4 121.4 217.4 122.6 221.7 123.6C226.0 124.6 228.8 125.7 232.2 126.7C235.5 127.7 239.4 128.2 242.0 129.7C244.6 131.3 246.8 134.2 247.9 136.0C249.0 137.9 248.3 140.2 248.4 140.9C248.6 141.6 273.2 139.8 248.8 140.0C224.4 140.1 126.4 141.4 102.0 141.7"/><path class="thin" d="M183.7 107.9C183.4 108.8 183.3 111.7 182.3 113.1C181.3 114.5 179.1 115.9 177.5 116.4C175.8 116.9 174.1 116.6 172.4 116.1C170.8 115.6 168.9 114.6 167.8 113.2C166.6 111.9 165.5 109.6 165.5 107.8C165.5 106.1 166.8 104.0 167.8 102.7C168.9 101.4 170.1 100.4 171.8 99.9C173.5 99.5 176.4 99.5 178.1 99.9C179.8 100.3 181.0 101.1 181.9 102.5C182.8 103.9 183.3 107.3 183.5 108.3"/>
       <path class="thin" d="M119.6 157.4C119.0 160.6 116.1 170.3 115.9 176.7C115.7 183.0 116.9 191.6 118.5 195.6C120.1 199.6 123.5 202.2 125.4 200.7C127.4 199.1 129.1 191.6 130.1 186.3C131.1 181.1 130.0 172.7 131.3 169.3C132.7 165.9 137.0 163.6 138.3 165.9C139.6 168.1 138.0 178.9 139.3 182.7C140.6 186.5 144.5 189.8 146.2 188.5C147.9 187.1 148.8 176.9 149.3 174.6"/><path class="thin" d="M123.0 222.9C131.8 222.0 158.7 217.6 175.9 217.6C193.1 217.6 217.5 215.8 226.1 223.0C234.7 230.3 235.8 254.1 227.4 261.1C219.1 268.2 193.5 265.4 176.1 265.4C158.7 265.4 131.9 268.5 123.1 261.2C114.2 253.8 122.9 227.9 122.9 221.3"/><text x="176" y="251" text-anchor="middle" style="font:800 24px var(--head);fill:var(--ink);stroke:none;letter-spacing:.02em">honey</text>
       <path class="thin" d="M269.5 269.4C274.5 270.1 287.9 273.8 299.5 273.9C311.1 274.0 329.9 269.3 339.2 269.9C348.5 270.4 356.8 274.7 355.4 277.1C354.1 279.5 343.8 282.8 331.1 284.1C318.5 285.4 291.0 286.2 279.4 285.1C267.8 284.0 263.3 280.2 261.5 277.7C259.8 275.1 267.6 271.0 268.8 269.7"/><g class="bot-part"><path d="M285.6 225.6C293.1 224.9 322.5 215.6 330.5 221.6C338.6 227.5 340.8 254.1 334.0 261.4C327.2 268.6 297.8 271.1 289.7 265.0C281.6 259.0 286.2 231.7 285.5 225.0"/><path class="thin antenna" d="M310.3 224.1C310.5 221.0 310.6 210.7 311.6 206.0C312.7 201.2 315.7 197.3 316.5 195.5 M323.2 192.0C322.9 192.6 322.4 194.9 321.5 195.7C320.7 196.6 319.1 197.0 317.9 197.0C316.8 197.0 315.4 196.6 314.6 195.8C313.7 195.0 312.9 193.4 312.9 192.2C312.9 191.0 313.7 189.4 314.6 188.5C315.4 187.7 316.8 187.0 317.9 186.9C319.1 186.9 320.5 187.4 321.3 188.2C322.1 189.1 322.5 191.5 322.7 192.1"/><path class="thin bot-eyes" d="M298.0 236.0C299.3 237.3 304.7 242.7 306.0 244.0 M306.0 236.0C304.7 237.3 299.3 242.7 298.0 244.0 M314.0 234.0C315.3 235.3 320.7 240.7 322.0 242.0 M322.0 234.0C320.7 235.3 315.3 240.7 314.0 242.0"/><path class="thin" d="M299.8 253.7C301.4 253.3 305.8 251.3 309.6 251.3C313.4 251.4 320.2 253.7 322.4 254.2"/></g>
+      <g class="mini-bots"><g class="mini-bot"><path d="M2 0H14Q16 0 16 2V12Q16 14 14 14H2Q0 14 0 12V2Q0 0 2 0Z"/><path class="thin" d="M8 0V-5M6 -7A2 2 0 1 0 10 -7A2 2 0 1 0 6 -7"/><path class="thin eye-o" d="M5 6v2M11 6v2"/><path class="thin eye-x" d="M3.5 5l3 3M6.5 5l-3 3M9.5 5l3 3M12.5 5l-3 3"/></g><g class="mini-bot"><path d="M2 0H14Q16 0 16 2V12Q16 14 14 14H2Q0 14 0 12V2Q0 0 2 0Z"/><path class="thin" d="M8 0V-5M6 -7A2 2 0 1 0 10 -7A2 2 0 1 0 6 -7"/><path class="thin eye-o" d="M5 6v2M11 6v2"/><path class="thin eye-x" d="M3.5 5l3 3M6.5 5l-3 3M9.5 5l3 3M12.5 5l-3 3"/></g><g class="mini-bot"><path d="M2 0H14Q16 0 16 2V12Q16 14 14 14H2Q0 14 0 12V2Q0 0 2 0Z"/><path class="thin" d="M8 0V-5M6 -7A2 2 0 1 0 10 -7A2 2 0 1 0 6 -7"/><path class="thin eye-o" d="M5 6v2M11 6v2"/><path class="thin eye-x" d="M3.5 5l3 3M6.5 5l-3 3M9.5 5l3 3M12.5 5l-3 3"/></g></g>
     </g>
   </svg>
   <div>
@@ -251,7 +270,11 @@ header,main,section,footer{position:relative;z-index:1}
     <a class="pill" href="https://github.com/officialjam">GitHub</a>
   </div>
 </div></section>
-<footer>Gbolahan Awobajo, Lagos. Drawn by hand, more or less.</footer>
+<footer>Gbolahan Awobajo, Lagos. Drawn by hand, more or less. <button class="termlink" id="openTerm" type="button"><span class="kbd-hint">Press <kbd>/</kbd> for a terminal</span><span class="touch-hint">Open a terminal</span></button></footer>
+<dialog class="term" id="term" aria-label="Terminal">
+  <div class="term-out" id="termOut" aria-live="polite"></div>
+  <form class="term-line" id="termForm"><label class="prompt" for="termIn">guest@gbolahan:~$</label><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
+</dialog>
 
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
@@ -308,9 +331,9 @@ const travel=(to,id)=>new Promise(res=>{const from=f,dur=(to-from)*420;let t0=nu
     f=from+(to-from)*e;const st=Math.floor(f+1e-6);if(st!==active)select(st);else paint();k<1?requestAnimationFrame(step):res(true)};
   requestAnimationFrame(step)});
 const stop=()=>{runId++;running=false;run.textContent='Watch it block an attack'};
-const simulate=async()=>{const id=++runId;running=true;run.textContent='Stop';blocked=false;setScore(0);
-  for(let p=1;p<=THRESH;p++){ip.textContent='Try '+p;f=0;select(0);if(!await wait(350,id)||!await travel(DB,id))return;setScore(p);if(!await wait(450,id))return}
-  ip.textContent='';if(!await travel(n-1,id))return;blocked=true;select(n-1);running=false;window.botShake&&window.botShake();run.textContent='Watch it again'};
+const simulate=async()=>{const id=++runId;running=true;run.textContent='Stop';blocked=false;setScore(0);window.botsReset&&window.botsReset();
+  for(let p=1;p<=THRESH;p++){ip.textContent='Try '+p;f=0;select(0);if(!await wait(350,id)||!await travel(DB,id))return;setScore(p);window.botProbe&&window.botProbe(p);if(!await wait(450,id))return}
+  ip.textContent='';if(!await travel(n-1,id))return;blocked=true;select(n-1);running=false;window.botShake&&window.botShake();window.botsCaught&&window.botsCaught();run.textContent='Watch it again'};
 run.addEventListener('click',()=>{if(running)return stop();document.querySelector('.demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});simulate()});
 new ResizeObserver(draw).observe(s);
 
@@ -468,10 +491,33 @@ function potDraw(){
     potArt.addEventListener('pointerenter', () => gsap.fromTo(ant, { rotation: -8 }, { rotation: 0, svgOrigin: '312 224', duration: .5, ease: 'elastic.out(1, .4)' }));
   }
 }
+const minis = [...potArt.querySelectorAll('.mini-bot')];
+const BOT_START = [[392, 236], [416, 252], [438, 232]], BOT_STUCK = [[330, 256], [356, 262], [382, 256]];
+window.botsReset = () => minis.forEach((b, i) => { gsap.killTweensOf(b); gsap.set(b, { x: BOT_START[i][0], y: BOT_START[i][1], scale: 1.5, transformOrigin: '0 0' }); gsap.set(b.querySelector('.eye-o'), { opacity: 1 }); gsap.set(b.querySelector('.eye-x'), { opacity: 0 }); });
+window.botProbe = p => { const b = minis[p - 1]; if (!b) return; const [x, y] = BOT_STUCK[p - 1];
+  if (RM) return gsap.set(b, { x, y });
+  gsap.to(b, { x, duration: .8, ease: 'power1.inOut' });
+  gsap.to(b, { keyframes: [{ y: y - 6, duration: .2 }, { y, duration: .2 }, { y: y - 4, duration: .2 }, { y, duration: .2 }], ease: 'sine.inOut' }); };
+window.botsCaught = () => minis.forEach((b, i) => {
+  gsap.to(b.querySelector('.eye-o'), { opacity: 0, duration: RM ? 0 : .15 });
+  gsap.to(b.querySelector('.eye-x'), { opacity: 1, duration: RM ? 0 : .15 });
+  gsap.to(b, { y: BOT_STUCK[i][1] + 5, duration: RM ? 0 : .5, delay: RM ? 0 : i * .08, ease: 'power2.out' }); });
+botsReset();
 window.botShake = () => { if (!RM) gsap.fromTo(potArt.querySelectorAll('.bot-part'), { x: -3 }, { x: 0, duration: .45, ease: 'elastic.out(1.2, .25)' }); };
 
 // 4. The theme switch turns a little each time.
-tb.addEventListener('click', () => { if (!RM) gsap.to(tb.querySelector('svg'), { rotation: '+=90', duration: .35, ease: 'power2.out' }); });
+// 4. Pull the plug: the cord stretches, the lights switch, the cord springs back.
+const wire = tb.querySelector('.wire'), head = tb.querySelector('.plughead');
+const WIRE = wire.getAttribute('d'), WIRE_PULLED = 'M20 0C16 26 24 52 20 78C17 92 21 98 20 104';
+tb.addEventListener('pointerdown', () => { if (!RM) gsap.to([head], { y: 6, duration: .12, ease: 'power2.out' }); });
+tb.addEventListener('click', () => {
+  if (RM) return;
+  gsap.timeline()
+    .to(wire, { attr: { d: WIRE_PULLED }, duration: .14, ease: 'power2.out' }, 0)
+    .to(head, { y: 20, duration: .14, ease: 'power2.out' }, 0)
+    .to(wire, { attr: { d: WIRE }, duration: .7, ease: 'elastic.out(1, .35)' })
+    .to(head, { y: 0, duration: .7, ease: 'elastic.out(1, .35)' }, '<');
+});
 
 // 5. Certificates you can push around.
 const pile = document.getElementById('pile'), cards = [...pile.querySelectorAll('.card')];
@@ -488,6 +534,53 @@ cards.forEach(c => {
     c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up);
   });
 });
+
+
+// ---------- hidden terminal: press / or ` (or use the link in the footer) ----------
+const term = document.getElementById('term'), tOut = document.getElementById('termOut'), tIn = document.getElementById('termIn'), tForm = document.getElementById('termForm');
+const LINKS = { email: 'mailto:awobajogbolahan@gmail.com', github: 'https://github.com/officialjam', linkedin: 'https://www.linkedin.com/in/gbolahan-awobajo-a29482234/' };
+const say = (text, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; tOut.append(d); tOut.scrollTop = tOut.scrollHeight; };
+const sayLink = (label, href) => { const d = document.createElement('div'), a = document.createElement('a'); a.href = href; a.textContent = label; if (!href.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } d.append(a); tOut.append(d); };
+const CMDS = {
+  help: () => say('whoami      who I am\nprojects    things I built\nexperience  where I\'ve worked\nskills      what I work with\ncerts       degree and certifications\ncontact     how to reach me\nhoneypot    watch the honeypot block an attack\ntheme       switch light and dark\nclear       clear the screen\nexit        close the terminal'),
+  whoami: () => say('Gbolahan Awobajo. Cloud and security engineer in Lagos.\nB.Sc. Cybersecurity, Caleb University (2023). I fight cybercrime for fun.'),
+  projects: () => { say('Cloud Honeypot Auto-Block   blocks SSH attackers at the WAF, no human needed'); say('PolicyGuard                 scans AWS IAM for wildcard permissions and risky trust'); say('IaC Security Scanner        catches 11+ Terraform and CloudFormation misconfigurations'); say('OCI Landing Zone            a locked-down Oracle Cloud network, deployed by GitHub Actions'); say('IaC Review Benchmark        13 planted flaws, to test AI reviewers and Checkov'); sayLink('github.com/officialjam', LINKS.github); },
+  experience: () => say('2024 to 2025  Cloud Engineer, Lotus Beta Analytics\n2024          Network Engineer, Cedarview Communication\n2023          Security Intern, Senselearner Technology'),
+  skills: () => say('AWS, Azure, Terraform, Linux, Docker, Python, Bash,\nnetworking, cloud security, IAM, WAF, disaster recovery'),
+  certs: () => say('B.Sc. Cybersecurity (Second Class Upper)\nAWS Certified Cloud Practitioner\nMicrosoft Azure Fundamentals (AZ-900)\nCertified AppSec Practitioner\nCertified Cyber Security Analyst'),
+  contact: () => { sayLink('awobajogbolahan@gmail.com', LINKS.email); sayLink('LinkedIn', LINKS.linkedin); sayLink('GitHub', LINKS.github); },
+  email: () => { say('Opening your email app...'); location.href = LINKS.email; },
+  github: () => { say('Opening GitHub...'); window.open(LINKS.github, '_blank', 'noopener'); },
+  linkedin: () => { say('Opening LinkedIn...'); window.open(LINKS.linkedin, '_blank', 'noopener'); },
+  honeypot: () => { say('Releasing the bots...'); setTimeout(() => { term.close(); run.click(); }, 400); },
+  theme: () => { tb.click(); say('Theme switched.'); },
+  ls: () => say('projects  experience  skills  certs  contact'),
+  clear: () => { tOut.textContent = ''; },
+  exit: () => term.close(),
+};
+const history = []; let hi = 0;
+const exec = raw => {
+  const line = raw.trim(); say('guest@gbolahan:~$ ' + line, 'echo');
+  if (!line) return;
+  history.push(line); hi = history.length;
+  let [cmd, ...rest] = line.toLowerCase().split(/\s+/);
+  if (cmd === 'cat' && rest[0]) cmd = rest[0].replace(/\.\w+$/, '');
+  if (cmd === 'sudo') return say('Nice try. This incident will be reported. (It won\'t.)');
+  if (cmd === 'rm') return say('Not on my server.');
+  (CMDS[cmd] || (() => say(`command not found: ${cmd}. Type 'help'.`)))();
+};
+tForm.addEventListener('submit', e => { e.preventDefault(); exec(tIn.value); tIn.value = ''; });
+tIn.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hi > 0){ e.preventDefault(); tIn.value = history[--hi]; }
+  if (e.key === 'ArrowDown'){ e.preventDefault(); hi = Math.min(history.length, hi + 1); tIn.value = history[hi] || ''; }
+});
+const openTerm = () => { if (term.open) return; term.showModal(); if (!tOut.childElementCount) say("Welcome. Type 'help' to see what you can do."); tIn.focus(); };
+document.getElementById('openTerm').addEventListener('click', openTerm);
+addEventListener('keydown', e => {
+  const typing = /input|textarea|select/i.test(document.activeElement.tagName);
+  if (!typing && !e.metaKey && !e.ctrlKey && (e.key === '/' || e.key === '`')){ e.preventDefault(); openTerm(); }
+});
+term.addEventListener('click', e => { if (e.target === term) term.close(); });
 
 // start everything once fonts are in (positions depend on them)
 const start = () => {
