@@ -141,9 +141,9 @@ section,header{padding-inline:max(5vw,16px)}
 .hi p{margin:12px auto 0;max-width:46ch}
 .hi .row{justify-content:center;margin-top:28px}
 footer{padding:32px 16px;text-align:center;font-size:15px;color:var(--text-muted)}
-.js .art .draw path,.js .hi svg.draw path{stroke-dasharray:1 1;stroke-dashoffset:1}
+.js .art,.js .hi svg.draw{visibility:hidden}
+.js .art.ready,.js .hi svg.draw.ready{visibility:visible}
 .js .art text,.js .hi svg text{opacity:0;transition:opacity .4s .9s}
-.js .in .draw path,.js .hi.in svg.draw path{stroke-dashoffset:0;transition:stroke-dashoffset var(--d,1s) cubic-bezier(.4,.1,.2,1) var(--w,0s)}
 .js .in text,.js .hi.in svg text{opacity:1}
 .bot-eyes{transform-box:fill-box;transform-origin:center}
 .in .bot-eyes{animation:blink 4s 2.4s infinite}
@@ -319,13 +319,30 @@ const simulate=async()=>{const id=++runId;running=true;run.textContent='Stop';bl
 run.addEventListener('click',()=>{if(running)return stop();document.querySelector('.demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});simulate()});
 new ResizeObserver(draw).observe(s);
 
-// line drawings draw themselves in when they come into view
-document.querySelectorAll('svg.art, .hi svg.draw').forEach(svg=>{
-  const ps=[...svg.querySelectorAll('path')];
-  ps.forEach((p,i)=>{p.setAttribute('pathLength','1');p.style.setProperty('--w',(i*0.12)+'s');p.style.setProperty('--d',(i===0?1.1:0.6)+'s')});
-});
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target.closest('.hi')||e.target).classList.add('in');seen.unobserve(e.target)}}),{threshold:.35});
-document.querySelectorAll('svg.art, .hi svg.draw').forEach(s=>seen.observe(s));
+// line drawings draw themselves in when they come into view.
+// Real path lengths are measured, so it works in Safari as well as Chrome.
+const arts=[...document.querySelectorAll('svg.art, .hi svg.draw')];
+if(document.documentElement.classList.contains('js')){
+  arts.forEach(svg=>{
+    svg.querySelectorAll('path').forEach((p,i)=>{
+      const L=Math.ceil(p.getTotalLength())+2;
+      p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;
+      p.dataset.d=(i===0?1100:600);p.dataset.w=i*120;
+    });
+    svg.classList.add('ready');
+  });
+  const show=svg=>{
+    (svg.closest('.hi')||svg).classList.add('in');
+    svg.querySelectorAll('path').forEach(p=>{
+      p.style.transition='stroke-dashoffset '+p.dataset.d+'ms cubic-bezier(.4,.1,.2,1) '+p.dataset.w+'ms';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.strokeDashoffset='0'}));
+    });
+  };
+  if('IntersectionObserver' in window){
+    const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);seen.unobserve(e.target)}}),{threshold:0.2});
+    arts.forEach(s=>seen.observe(s));
+  } else arts.forEach(show);
+}
 
 // draggable certificates (desktop only; on phones they're a simple list)
 const pile=document.getElementById('pile');
